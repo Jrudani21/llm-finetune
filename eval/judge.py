@@ -5,7 +5,7 @@
 Usage: python judge.py results_base_vs_base.json --judge openai/gpt-oss-20b
 The judge must be a different model than the two being compared. Scores 1-5 against
 the question's key points; paired sign test on per-question score differences."""
-import argparse, json, re, urllib.request
+import argparse, json, os, re, urllib.request
 from run_eval import mcnemar_exact
 
 PROMPT = """You grade answers to applied-statistics questions.
@@ -13,15 +13,17 @@ Question: {q}
 Reference answer: {k}
 Answer to grade:
 \"\"\"{a}\"\"\"
-Score 1-5: 5 = correct and covers the key points; 3 = partly correct or vague; 1 = wrong or off-topic.
+Be strict. Score 1-5: 5 = every key point of the reference is covered with correct specifics and no wrong claim; 4 = one key point missing or imprecise; 3 = partly correct or vague; 2 = mostly wrong; 1 = wrong or off-topic. Any false statement caps the score at 3.
 Reply with only the digit."""
 
+URL = "http://127.0.0.1:1234/v1/chat/completions"
+HEADERS = {"Content-Type": "application/json"}
+
 def grade(judge, q, keys, answer):
-    body = json.dumps({"model": judge, "temperature": 0, "max_tokens": 800,
-                       "reasoning_effort": "low",
+    body = json.dumps({"model": judge, "temperature": 0, "max_tokens": 4000,
+                       **({"reasoning_effort": "low"} if URL.startswith("http://127") else {}),
                        "messages": [{"role": "user", "content": PROMPT.format(q=q, k=", ".join(keys), a=answer[:1500])}]}).encode()
-    req = urllib.request.Request("http://127.0.0.1:1234/v1/chat/completions", body,
-                                 {"Content-Type": "application/json"})
+    req = urllib.request.Request(URL, body, HEADERS)
     with urllib.request.urlopen(req, timeout=180) as r:
         text = json.load(r)["choices"][0]["message"].get("content") or ""
     m = re.search(r"[1-5]", text)
@@ -33,7 +35,14 @@ def main():
     ap.add_argument("--data", default="held_out.jsonl")
     ap.add_argument("--judge", required=True)
     ap.add_argument("--out", default="judged.json")
+    ap.add_argument("--url", help="OpenAI-compatible chat/completions URL (default: local LM Studio)")
+    ap.add_argument("--key-env", help="name of the env var holding the API key for --url")
     a = ap.parse_args()
+    global URL
+    if a.url:
+        URL = a.url
+        HEADERS["Authorization"] = "Bearer " + os.environ[a.key_env]
+        HEADERS["User-Agent"] = "curl/8.5.0"
     d = json.load(open(a.results, encoding="utf-8"))
     qs = {json.loads(l)["id"]: json.loads(l) for l in open(a.data, encoding="utf-8") if l.strip()}
     for side in ("base", "tuned"):  # one side at a time, answers only, judge never sees model names
