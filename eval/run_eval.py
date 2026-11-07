@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/eval/run_eval.py 921171de46bd7584
 """Base vs fine-tuned eval on held-out stats questions. Stdlib only.
 Usage: python run_eval.py --base qwen2.5:7b --tuned qwen25-stats
 Scoring is keyword-based: an answer passes if it contains ANY listed stem

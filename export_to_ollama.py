@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/export_to_ollama.py 0603b491b76ef755
 """Export a fine-tuned model to Ollama: merge LoRA (if any) -> save GGUF ->
 create an Ollama model from it, ready to chat with.
 

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/generate_stats_dataset.py 3c9cd4bb20309f49
 """Generates a small, stats/data-science-specific instruction fine-tuning
 dataset via the local qwen3-coder:30b model (free, no API cost). Topics are
 chosen to match the target domain: applied statistics, fraud/risk models,

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/eval/test_run_eval.py 93ebaaa77dc192e1
 import json, unittest
 from run_eval import passes, mcnemar_exact
 

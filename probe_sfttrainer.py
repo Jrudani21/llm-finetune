@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/probe_sfttrainer.py 7ece26adabfeb457
 """Probe: does trl's SFTTrainer work with the current unsloth/trl/transformers
 stack, or is the <EOS_TOKEN> sentinel bug from the project note still present?
 

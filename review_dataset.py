@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/review_dataset.py 87173340ecf59a9e
 """Automated review of stats_dataset.jsonl — the gate before training.
 
 The 240 examples were LLM-generated; the project note warns LLM-generated

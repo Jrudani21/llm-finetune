@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/smoke_test.py 78ebe667bb89d55d
 """Feasibility smoke test only: proves 4-bit load + LoRA + forward/backward
 + optimizer step actually works end-to-end on this machine (native Windows,
 RTX 4060), via a manual training loop -- deliberately bypassing trl's

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/eval/judge.py fc6f7e8a235f0509
 """LLM-judge pass over results.json from run_eval.py. Stdlib only.
 Usage: python judge.py results_base_vs_base.json --judge openai/gpt-oss-20b
 The judge must be a different model than the two being compared. Scores 1-5 against

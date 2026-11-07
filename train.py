@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Janak Rudani
+# SPDX-License-Identifier: Apache-2.0
+# Provenance: Jrudani21/llm-finetune/train.py a19835ceea789768
 """Train the stats specialist: QLoRA fine-tune of a Qwen2.5 model on
 stats_dataset.jsonl, then save the LoRA adapter for GGUF/Ollama export.
 
