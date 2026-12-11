@@ -53,6 +53,7 @@ def main():
     ap.add_argument("--tuned", required=True)
     ap.add_argument("--data", default="held_out.jsonl")
     ap.add_argument("--out", default="results.json")
+    ap.add_argument("--answers", help="JSON {base:[..],tuned:[..]} from gen_hf.py; skips live calls")
     ap.add_argument("--backend", choices=["ollama", "lmstudio", "fake"], default="ollama")
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(a.data, encoding="utf-8") if l.strip()]
@@ -64,7 +65,11 @@ def main():
             except Exception as ex:  # a failed call counts as a miss, recorded verbatim
                 out.append(f"ERROR: {ex}")
         return out
-    ans_b, ans_t = run_model(a.base, "base"), run_model(a.tuned, "tuned")
+    if a.answers:
+        pre = json.load(open(a.answers, encoding="utf-8"))
+        ans_b, ans_t = pre["base"], pre["tuned"]
+    else:
+        ans_b, ans_t = run_model(a.base, "base"), run_model(a.tuned, "tuned")
     res, b, c = [], 0, 0
     for r, xb, xt in zip(rows, ans_b, ans_t):
         pb, pt = passes(xb, r["must_include"]), passes(xt, r["must_include"])
