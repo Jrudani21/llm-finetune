@@ -26,7 +26,6 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 from datasets import Dataset
-import torch
 from trl import SFTConfig, SFTTrainer
 from unsloth import FastLanguageModel
 
